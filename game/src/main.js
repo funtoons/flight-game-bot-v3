@@ -43,7 +43,17 @@ const sounds = {
 };
 
 let lastTime = 0;
+let timeDebt = 0;
 let shotMode = null;
+const STEP = 1 / 60;
+const MAX_STEPS_PER_FRAME = 12;
+
+function stepSimulation(dt) {
+  if (sortie.paused || sortie.phase === PHASES.TITLE) return;
+  readFlightInputs(controls);
+  stepFlight(sortie.plane, controls, dt);
+  updateMission(sortie, dt, sounds);
+}
 
 function resizeCanvas() {
   const width = window.innerWidth;
@@ -93,13 +103,18 @@ function renderFrame(time) {
 }
 
 function frameLoop(timestamp) {
-  const dt = Math.min(0.05, (timestamp - lastTime) / 1000 || 0.016);
+  const elapsed = Math.min(0.5, (timestamp - lastTime) / 1000 || 0.016);
   lastTime = timestamp;
-  if (!sortie.paused && sortie.phase !== PHASES.TITLE) {
-    readFlightInputs(controls);
-    stepFlight(sortie.plane, controls, dt);
-    updateMission(sortie, dt, sounds);
+  // Fixed-step simulation: even when the display runs slowly, the sortie
+  // keeps real time by taking several small steps per frame.
+  timeDebt += elapsed;
+  let steps = 0;
+  while (timeDebt >= STEP && steps < MAX_STEPS_PER_FRAME) {
+    stepSimulation(STEP);
+    timeDebt -= STEP;
+    steps += 1;
   }
+  if (steps >= MAX_STEPS_PER_FRAME) timeDebt = 0;
   renderFrame(timestamp / 1000);
   if (shotMode) return;
   window.requestAnimationFrame(frameLoop);
@@ -156,4 +171,4 @@ if (shotMode) {
 }
 
 statusLine.textContent = 'Langit Biru loaded. Press Enter or click to fly.';
-window.__LANGIT_BIRU__ = { sortie, world };
+window.__LANGIT_BIRU__ = { sortie, world, controls };

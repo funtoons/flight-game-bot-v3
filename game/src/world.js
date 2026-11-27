@@ -38,12 +38,12 @@ export const START_SPOT = {
 // Six golden rings, in the order the pilot must take them. Each ring faces
 // roughly east so the pilot flies through it, not across it.
 export const RING_SPOTS = [
-  { x: -1750, z: 380, altitude: 185, radius: 30 },
-  { x: -1180, z: -120, altitude: 210, radius: 30 },
-  { x: -620, z: 330, altitude: 175, radius: 28 },
-  { x: -60, z: -260, altitude: 205, radius: 30 },
-  { x: 520, z: 240, altitude: 180, radius: 28 },
-  { x: 1060, z: -140, altitude: 195, radius: 30 },
+  { x: -1750, z: 380, altitude: 185, radius: 34 },
+  { x: -1180, z: -120, altitude: 210, radius: 34 },
+  { x: -620, z: 330, altitude: 175, radius: 32 },
+  { x: -60, z: -260, altitude: 205, radius: 34 },
+  { x: 520, z: 240, altitude: 180, radius: 32 },
+  { x: 1060, z: -140, altitude: 195, radius: 34 },
 ];
 
 export function buildArchipelago() {

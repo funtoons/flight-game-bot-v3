@@ -8,8 +8,8 @@ import { clampNumber, wrapDegrees } from './world.js';
 export const STALL_SPEED = 30;
 export const MAX_SPEED = 92;
 export const MIN_SPEED = 18;
-export const FUEL_BURN_FULL = 0.006;
-export const FUEL_BURN_IDLE = 0.0015;
+export const FUEL_BURN_FULL = 0.005;
+export const FUEL_BURN_IDLE = 0.0012;
 
 export function makePlane() {
   return {
@@ -38,7 +38,7 @@ export function stepFlight(plane, controls, dt) {
 
   // Pitch and bank ease toward what the pilot asks for, never snap.
   const pitchGoal = clampNumber(controls.pitchInput, -1, 1) * 24;
-  const bankGoal = clampNumber(controls.bankInput, -1, 1) * 48;
+  const bankGoal = clampNumber(controls.bankInput, -1, 1) * 60;
   plane.pitchDegrees += (pitchGoal - plane.pitchDegrees) * Math.min(1, 3.2 * dt);
   plane.bankDegrees += (bankGoal - plane.bankDegrees) * Math.min(1, 3.6 * dt);
 

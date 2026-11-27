@@ -34,7 +34,7 @@ export function makeSortie(world) {
     crate: null,
     cargoScored: false,
     cargoPoints: 0,
-    landingSecondsLeft: 120,
+    landingSecondsLeft: 180,
     landingStarted: false,
     message: '',
     messageTimer: 0,
@@ -66,7 +66,7 @@ export function updateMission(sortie, dt, sounds) {
     if (ring) {
       const flat = distance2d(plane.x, plane.z, ring.x, ring.z);
       const heightGap = Math.abs(plane.altitude - ring.altitude);
-      if (flat < ring.radius && heightGap < ring.radius + 12) {
+      if (flat < ring.radius && heightGap < ring.radius + 18) {
         ring.taken = true;
         sortie.ringsTaken += 1;
         sortie.score += 100;
@@ -107,7 +107,7 @@ export function updateMission(sortie, dt, sounds) {
       sortie.cargoScored = true;
       sortie.phase = PHASES.LANDING;
       sortie.landingStarted = true;
-      sortie.landingSecondsLeft = 120;
+      sortie.landingSecondsLeft = 180;
       sortie.message = 'Mission 3 of 3 — land on runway 09 before the timer ends';
       sortie.messageTimer = 5;
     }
